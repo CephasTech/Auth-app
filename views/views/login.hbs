@@ -1,0 +1,91 @@
+ <body>
+    <div class="hero">
+      <h1>Smart Auth for your app</h1>
+      <p>
+        Register quickly, log in securely, and manage your session with a modern
+        user experience.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <p
+            style="
+              margin: 0;
+              color: rgba(248, 250, 252, 0.76);
+              text-transform: uppercase;
+              letter-spacing: 0.14em;
+              font-size: 0.78rem;
+            "
+          >
+            Welcome back
+          </p>
+          <h2 style="margin: 10px 0 0; font-size: 1.75rem">Authentication</h2>
+        </div>
+        <div class="tab-group">
+          <div class="tab-wrapper">
+            <button class="tab active" id="registerTab">Register</button>
+            <span class="tab-indicator" id="tabIndicator"></span>
+          </div>
+          <button class="tab" id="loginTab">Login</button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div id="registerForm">
+          <div class="form-group">
+            <label for="registerName">Name</label>
+            <input
+              id="registerName"
+              type="text"
+              placeholder="Enter your name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input
+              id="registerEmail"
+              type="email"
+              placeholder="Enter your email"
+            />
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input
+              id="registerPassword"
+              type="password"
+              placeholder="Create a secure password"
+            />
+          </div>
+          <button id="registerButton">Create Account</button>
+        </div>
+
+        <div id="loginForm" class="hidden">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input
+              id="loginEmail"
+              type="email"
+              placeholder="Enter your email"
+            />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input
+              id="loginPassword"
+              type="password"
+              placeholder="Enter your password"
+            />
+          </div>
+          <button id="loginButton">Sign In</button>
+        </div>
+
+        <div id="message" class="message hidden"></div>
+      </div>
+    </div>
+
+   
+
+    <script src="/javascripts/login.js"></script>
+  </body>

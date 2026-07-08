@@ -1,0 +1,404 @@
+:root {
+  --bg: #0b1120;
+  --surface: rgba(15, 23, 42, 0.92);
+  --surface-alt: rgba(255, 255, 255, 0.08);
+  --accent: #5b9cff;
+  --accent-strong: #0f5dff;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --success: #22c55e;
+  --danger: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, #2b3b7f 0%, transparent 36%),
+    radial-gradient(circle at bottom right, #0c5fa0 0%, transparent 30%),
+    linear-gradient(180deg, #081023 0%, #0b1120 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px 32px;
+}
+
+.hero {
+  position: relative;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1;
+  width: min(720px, 100%);
+  animation: fadeIn 1.2s ease forwards;
+  margin-bottom: 32px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 380px;
+  color: rgba(248, 250, 252, 0.78);
+}
+
+.card {
+  width: min(500px, 100%);
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+  animation: popIn 0.8s ease;
+}
+
+.card-header {
+  padding: 30px 32px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.tab-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 6px;
+}
+
+.tab,
+button {
+  outline: none;
+}
+
+.tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 14px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+.tab.active {
+  color: var(--text);
+}
+
+.tab-indicator {
+  display: none;
+}
+
+.tab-wrapper {
+  position: relative;
+}
+
+.card-body {
+  padding: 26px 32px 32px;
+}
+
+.form-group {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeSlide 0.5s ease forwards;
+}
+
+.form-group:nth-child(1) {
+  animation-delay: 0.12s;
+}
+.form-group:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.form-group:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.form-group:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+label {
+  font-size: 0.95rem;
+  color: rgba(248, 250, 252, 0.86);
+}
+
+input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 0.98rem;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: rgba(91, 156, 255, 0.8);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+button {
+  width: 100%;
+  padding: 16px 18px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 18px 30px rgba(15, 93, 255, 0.18);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 36px rgba(15, 93, 255, 0.25);
+}
+
+.hidden {
+  display: none;
+}
+
+.message {
+  margin-top: 18px;
+  border-radius: 16px;
+  padding: 16px 18px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  animation: pulse 0.35s ease;
+}
+
+.message.success {
+  background: rgba(16, 185, 129, 0.14);
+  color: #d1fae5;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.message.error {
+  background: rgba(248, 113, 113, 0.16);
+  color: #fee2e2;
+  border: 1px solid rgba(248, 113, 113, 0.24);
+}
+
+.hero,
+.card {
+  max-width: 960px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 24px 16px 24px;
+  }
+
+  .hero {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .hero p {
+    max-width: 100%;
+  }
+
+  .card {
+    width: 100%;
+    border-radius: 22px;
+  }
+
+  .card-header {
+    padding: 22px 20px 14px;
+  }
+
+  .card-body {
+    padding: 20px 20px 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 16px 12px 20px;
+  }
+
+  .hero {
+    display: none;
+  }
+
+  .card {
+    border-radius: 18px;
+  }
+
+  .card-header {
+    padding: 18px 16px 12px;
+  }
+
+  .card-body {
+    padding: 16px 16px 20px;
+  }
+
+  .tab-group {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .tab {
+    padding: 10px 12px;
+    font-size: 0.92rem;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  label {
+    font-size: 0.9rem;
+  }
+
+  input {
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+
+  button {
+    padding: 13px 14px;
+    border-radius: 14px;
+    margin-top: 6px;
+  }
+
+  .message {
+    padding: 13px 14px;
+    font-size: 0.95rem;
+  }
+}
+
+
+
+@media (max-width: 520px) {
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .tab-group {
+    width: 100%;
+  }
+
+  .tab {
+    width: 100%;
+  }
+
+  h2 {
+    font-size: 1.5rem !important;
+  }
+}
+@media (max-width: 375px) {
+  body {
+    padding: 12px;
+  }
+
+  .card {
+    border-radius: 14px;
+  }
+
+  .card-header,
+  .card-body {
+    padding: 14px;
+  }
+
+  input,
+  button {
+    font-size: 0.9rem;
+    padding: 12px;
+  }
+
+  .tab {
+    font-size: 0.85rem;
+    padding: 10px;
+  }
+
+  h2 {
+    font-size: 1.3rem !important;
+  }
+}
+@media (max-width: 520px) {
+  body {
+    justify-content: center;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
+  }
+}
